@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-pg-dark: #001D39;
+  --color-pg-navy: #0A4174;
+  --color-pg-blue-deep: #49769F;
+  --color-pg-teal: #4E8EA2;
+  --color-pg-cyan: #6EA2B3;
+  --color-pg-blue-light: #7BBDE8;
+  --color-pg-ice: #BDD8E9;
+
+  --font-sans: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-300 font-sans;
+  }
+}
+
+.glass {
+  @apply backdrop-blur-md bg-white/10 border border-white/20;
+}
+
+.dark .glass {
+  @apply backdrop-blur-md bg-black/20 border border-white/10;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-pg-navy to-pg-teal;
+}
+
+.dark .text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-pg-blue-light to-pg-ice;
+}
+
+.bg-text-effect {
+  @apply absolute inset-0 pointer-events-none overflow-hidden opacity-[0.03] dark:opacity-[0.05] select-none;
+  font-size: 15rem;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
